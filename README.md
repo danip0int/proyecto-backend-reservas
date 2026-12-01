@@ -6,8 +6,8 @@ para administrar los servicios de un sistema de turnos de un consultorio odontol
 ## Instalación
 
 ```bash
-git clone https://github.com/TU_USUARIO/NOMBRE_DEL_REPO.git
-cd NOMBRE_DEL_REPO
+git clone https://github.com/danip0int/proyecto-backend-reservas.git
+cd proyecto-backend-reservas
 npm install
 cp .env.example .env
 ```

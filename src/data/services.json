@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Consulta odontológica",
+    "description": "Revisión general y diagnóstico del estado bucal",
+    "duration": 15,
+    "price": 20000,
+    "category": "consulta",
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Limpieza dental",
+    "description": "Eliminación de sarro y placa con pulido final",
+    "duration": 30,
+    "price": 30000,
+    "category": "prevención",
+    "available": true
+  }
+]

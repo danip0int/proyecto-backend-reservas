@@ -16,5 +16,41 @@
     "price": 30000,
     "category": "prevención",
     "available": true
+  },
+  {
+    "id": 3,
+    "name": "Consulta de urgencia",
+    "description": "Atención inmediata por dolor, golpe o infección dental",
+    "duration": 30,
+    "price": 35000,
+    "category": "consulta",
+    "available": true
+  },
+  {
+    "id": 4,
+    "name": "Fluorización",
+    "description": "Aplicación de flúor para fortalecer el esmalte dental",
+    "duration": 20,
+    "price": 15000,
+    "category": "prevención",
+    "available": true
+  },
+  {
+    "id": 5,
+    "name": "Blanqueamiento dental",
+    "description": "Tratamiento estético para aclarar el color de los dientes",
+    "duration": 60,
+    "price": 80000,
+    "category": "estética",
+    "available": true
+  },
+  {
+    "id": 6,
+    "name": "Carillas dentales",
+    "description": "Colocación de carillas para mejorar la forma y el color de los dientes",
+    "duration": 90,
+    "price": 150000,
+    "category": "estética",
+    "available": false
   }
 ]

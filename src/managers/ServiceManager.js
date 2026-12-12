@@ -5,14 +5,32 @@ export default class ServiceManager {
     this.path = path; 
   }
 
+  async readServices(){
+    try{
+      const data = await fs.readFile(this.path, 'utf-8');
+      const services = JSON.parse(data);
+      if(!Array.isArray(services)){
+        throw new Error('El archivo de servicios debe contener un arreglo');
+      }
+      return services;
+    }catch(error){
+      if(error.code === 'ENOENT'){
+        return [];
+      }
+      throw error;
+    }
+  }
+
+  async writeServices(services){
+    await fs.writeFile(this.path, JSON.stringify(services,null,2),'utf-8');
+  }
+
   async getServices() {
-    const data = await fs.readFile(this.path, 'utf-8');
-    const services = JSON.parse(data); 
-    return services;
+    return await this.readServices();
   }
 
   async getServiceById(id) {
-    const services = await this.getServices();
+    const services = await this.readServices();
     const service = services.find((s) => s.id === Number(id));
 
     if (!service) {
@@ -37,23 +55,20 @@ export default class ServiceManager {
       );
     }
 
-    const services = await this.getServices();
+    const services = await this.readServices();
 
-    let newId = 1;
-    if (services.length > 0) {
-      newId = services[services.length - 1].id + 1;
-    }
+   const newId = Math.max(0, ...services.map(service => service.id)) + 1;
 
     const newService = { id: newId, name, description, duration, price, category, available };
 
     services.push(newService);
-    await fs.writeFile(this.path, JSON.stringify(services, null, 2));
+    await this.writeServices(services);
 
     return newService;
   }
 
   async updateService(id, updatedData) {
-    const services = await this.getServices();
+    const services = await this.readServices();
     const index = services.findIndex((s) => s.id === Number(id));
 
     if (index === -1) {
@@ -62,13 +77,13 @@ export default class ServiceManager {
 
     services[index] = { ...services[index], ...updatedData, id: services[index].id };
 
-    await fs.writeFile(this.path, JSON.stringify(services, null, 2));
+    await this.writeServices(services);
 
     return services[index];
   }
 
   async deleteService(id) {
-    const services = await this.getServices();
+    const services = await this.readServices();
     const index = services.findIndex((s) => s.id === Number(id));
 
     if (index === -1) {
@@ -76,7 +91,7 @@ export default class ServiceManager {
     }
 
     const deleted = services.splice(index, 1)[0];
-    await fs.writeFile(this.path, JSON.stringify(services, null, 2));
+   await this.writeServices(services);
 
     return deleted;
   }

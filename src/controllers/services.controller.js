@@ -1,6 +1,6 @@
 import ServiceManager from "../managers/ServiceManager.js";
 
-const manager = new ServiceManager("./src/data/services.json");
+const manager = new ServiceManager('../data/services.json');
 
 export const getServices = async (req, res) => {
 try {

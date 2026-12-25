@@ -1,11 +1,14 @@
 import fs from 'fs/promises';
+import path from 'node:path';
 
 export default class bookingManager{
-    constructor(path){this.path = path;}
+    constructor(filePath) {
+        this.filePath = path.resolve(import.meta.dirname, filePath); 
+      }
 
     async readBookings(){
         try{
-          const data = await fs.readFile(this.path, 'utf-8');
+          const data = await fs.readFile(this.filePath, 'utf-8');
           const booking = JSON.parse(data);
           if(!Array.isArray(booking)){
             throw new Error('El archivo de reservas debe contener un arreglo');
@@ -20,7 +23,7 @@ export default class bookingManager{
       }
 
       async writeBookings(bookings){
-        await fs.writeFile(this.path, JSON.stringify(bookings, null, 2), 'utf-8');
+        await fs.writeFile(this.filePath, JSON.stringify(bookings, null, 2), 'utf-8');
       }
 
      async createBooking(bookingData){

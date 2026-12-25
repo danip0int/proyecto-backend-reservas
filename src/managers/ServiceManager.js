@@ -1,13 +1,14 @@
 import fs from 'fs/promises';
+import path from 'node:path';
 
 export default class ServiceManager {
-  constructor(path) {
-    this.path = path; 
+  constructor(filePath) {
+    this.filePath = path.resolve(import.meta.dirname, filePath); 
   }
 
   async readServices(){
     try{
-      const data = await fs.readFile(this.path, 'utf-8');
+      const data = await fs.readFile(this.filePath, 'utf-8');
       const services = JSON.parse(data);
       if(!Array.isArray(services)){
         throw new Error('El archivo de servicios debe contener un arreglo');
@@ -22,7 +23,7 @@ export default class ServiceManager {
   }
 
   async writeServices(services){
-    await fs.writeFile(this.path, JSON.stringify(services,null,2),'utf-8');
+    await fs.writeFile(this.filePath, JSON.stringify(services,null,2),'utf-8');
   }
 
   async getServices() {

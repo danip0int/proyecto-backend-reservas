@@ -2,8 +2,8 @@ import BookingManager from '../managers/BookingManager.js';
 import ServiceManager from '../managers/ServiceManager.js';
 
 
-const bookingManager = new BookingManager('./src/data/bookings.json');
-const serviceManager = new ServiceManager('./src/data/services.json');
+const bookingManager = new BookingManager('../data/bookings.json');
+const serviceManager = new ServiceManager('../data/services.json');
 
 export const createBooking = async (req, res) => {
     try{

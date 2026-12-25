@@ -1,9 +1,7 @@
-import ServiceManager from "../managers/ServiceManager.js";
 import express from "express";
 import { getServices, getServiceById, createService, updateService, deleteService } from "../controllers/services.controller.js";
 
 const router = express.Router();
-const manager = new ServiceManager("./src/data/services.json");
 
 router.get("/", getServices);
 

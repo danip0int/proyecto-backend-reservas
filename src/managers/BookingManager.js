@@ -50,18 +50,18 @@ export default class bookingManager{
     return booking;
   }
 
-  async addServiceToBooking(bid,sid){
+  async addServiceToBooking(bookingId,serviceId){
     const bookings = await this.readBookings();
-    const booking = bookings.find((b) => b.id === Number(bid));
+    const booking = bookings.find((b) => b.id === Number(bookingId));
     if(!booking){
       return null;
     }
-    const serviceId = Number(sid);
-    const item = booking.services.find((bs)=> bs.service === serviceId);
+    const numericServiceId = Number(serviceId);
+    const item = booking.services.find((bs)=> bs.service === numericServiceId);
     if(item){
       item.quantity += 1;
     } else{
-      booking.services.push({ service: serviceId, quantity: 1 });
+      booking.services.push({ service: numericServiceId, quantity: 1 });
     }
     await this.writeBookings(bookings);
     return booking;

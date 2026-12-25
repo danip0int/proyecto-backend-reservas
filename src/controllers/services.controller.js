@@ -28,6 +28,9 @@ try {
 export const getServiceById = async (req,res) =>{
     try {
     const { sid } = req.params;
+    if(!Number.isInteger(Number(sid)) || Number(sid) <= 0){
+      return res.status(400).json({status: 'error', message: 'Id inválido'});
+    }
     const service = await manager.getServiceById(sid);
     if (!service) {
       return res
@@ -61,6 +64,9 @@ export const createService = async (req, res) => {
 export const updateService = async (req, res) => {
 try{
     const {sid} = req.params;
+    if(!Number.isInteger(Number(sid)) || Number(sid) <= 0){
+      return res.status(400).json({status: 'error', message: 'Id inválido'});
+    }
     const updatedData = req.body;
     const updatedService = await manager.updateService(sid, updatedData);
     if(!updatedService){
@@ -76,6 +82,9 @@ try{
 export const deleteService = async (req, res) => {
     try{
         const {sid} = req.params;
+        if(!Number.isInteger(Number(sid)) || Number(sid) <= 0){
+      return res.status(400).json({status: 'error', message: 'Id inválido'});
+    }
         const deletedService = await manager.deleteService(sid);
         if(!deletedService){
             return res.status(404).json({status:'error', message: 'Servicio no encontrado'});

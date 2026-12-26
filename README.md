@@ -45,18 +45,26 @@ Si falta alguna, la aplicación no arranca y muestra un mensaje de error.
 ```
 src/
 ├── config/env.config.js            # carga y valida las variables de entorno
+├── controllers/
+│   ├── services.controller.js      # peticiones y respuestas de services
+│   └── bookings.controller.js      # peticiones y respuestas de bookings
 ├── data/
 │   ├── services.json               # datos de los servicios
 │   └── bookings.json               # datos de las reservas
 ├── managers/
-│   ├── ServiceManager.js           # lógica de los servicios
-│   └── BookingManager.js           # lógica de las reservas
+│   ├── ServiceManager.js           # persistencia de los servicios
+│   └── BookingManager.js           # persistencia de las reservas
 ├── routes/
 │   ├── services.router.js          # endpoints de /api/services
 │   └── bookings.router.js          # endpoints de /api/bookings
 ├── app.js                          # configuración de Express
 └── server.js                       # levanta el servidor
 ```
+## Organización por capas
+
+- **Router:** define los endpoints y los conecta con su controller.
+- **Controller:** valida la petición, llama al manager y arma la respuesta.
+- **Manager:** lee y escribe los archivos JSON, sin usar `req` ni `res`.
 
 ## Recurso `services`
 
@@ -117,18 +125,20 @@ Cada ítem de `services` guarda el id del servicio y la cantidad. Si se agrega d
 | Método | Ruta | Descripción | Respuestas |
 |---|---|---|---|
 | GET | `/api/services` | Lista todos los servicios. Acepta filtros `?category=` y `?available=` | 200 |
-| GET | `/api/services/:sid` | Devuelve un servicio por id | 200 / 404 |
+| GET | `/api/services/:sid` | Devuelve un servicio por id | 200 / 400 / 404 |
 | POST | `/api/services` | Crea un servicio (el id se genera solo) | 201 / 400 |
-| PUT | `/api/services/:sid` | Actualiza un servicio (no permite modificar el id) | 200 / 404 |
-| DELETE | `/api/services/:sid` | Elimina un servicio | 200 / 404 |
+| PUT | `/api/services/:sid` | Actualiza un servicio (no permite modificar el id) | 200 / 400 / 404 |
+| DELETE | `/api/services/:sid` | Elimina un servicio | 200 / 400 / 404 |
 
 ### Bookings
 
 | Método | Ruta | Descripción | Respuestas |
 |---|---|---|---|
 | POST | `/api/bookings` | Crea una reserva con `services` vacío | 201 / 400 |
-| GET | `/api/bookings/:bid` | Devuelve una reserva por id | 200 / 404 |
-| POST | `/api/bookings/:bid/services/:sid` | Agrega un servicio a una reserva (valida que existan ambos) | 200 / 404 |
+| GET | `/api/bookings/:bid` | Devuelve una reserva por id | 200 / 400 / 404 |
+| POST | `/api/bookings/:bid/services/:sid` | Agrega un servicio a una reserva (valida que existan ambos)| 200 / 400 / 404 |
+
+Los ids de la URL deben ser enteros positivos; si no, la API responde 400. Los errores inesperados responden 500.
 
 ### Formato de las respuestas
 
@@ -207,4 +217,4 @@ curl -i http://localhost:8080/api/bookings/1
 |---|---|
 | `createBooking(bookingData)` | Crea una reserva con `services` vacío. Lanza un error si faltan campos |
 | `getBookingById(id)` | Devuelve la reserva o `null` si no existe |
-| `addServiceToBooking(bid, sid)` | Agrega un servicio a la reserva (o suma `quantity` si ya estaba). Devuelve `null` si la reserva no existe |
+| `addServiceToBooking(bookingId, serviceId)` | Agrega un servicio a la reserva (o suma `quantity` si ya estaba). Devuelve `null` si la reserva no existe |

@@ -7,15 +7,15 @@ const serviceManager = new ServiceManager('../data/services.json');
 
 export const createBooking = async (req, res) => {
     try{
-    const booking = await bookingManager.createBooking(req.body ?? {});
+    const {clientName, clientEmail, date, time} = req.body ?? {};
+    if(!clientName || !clientEmail || !date || !time){
+        return res.status(400).json({status: 'error', message: 'Reserva incompleta: se requieren clientName, clientEmail, date y time'});
+    }
+     const booking = await bookingManager.createBooking(req.body ?? {});
         res.status(201).json({status: 'success', payload: booking});
     } catch(error){
         console.error(error);
-        if(error.message.includes('incompleta')){
-            res.status(400).json({status:'error', message: error.message});
-        } else{
-            res.status(500).json({status: 'error', message: 'Error al crear la reserva'});
-        }
+         res.status(500).json({status: 'error', message: 'Error al crear la reserva'});
     }
 };
 

@@ -48,16 +48,15 @@ export const getServiceById = async (req,res) =>{
 
 export const createService = async (req, res) => {
     try {
+      const {name, description, duration, price, category, available} = req.body ?? {};
+      if (name === undefined || description === undefined || duration === undefined || price === undefined || category === undefined || available === undefined){
+        return res.status(400).json({status: 'error', message: 'Servicio incompleto: se requieren name, description, duration, price, category y available'});
+      }
     const createdService = await manager.addService(req.body);
     res.status(201).json({ status: "success", payload: createdService });
   } catch (error) {
     console.error(error);
-    if (error.message.startsWith("Servicio incompleto")) {
-      return res.status(400).json({ status: "error", message: error.message });
-    } else {
-      res
-        .status(500).json({ status: "error", message: "Error al crear el servicio" });
-    }
+    return res.status(500).json({ status: "error", message: "Error al crear el servicio" });
   }
 };
 
